@@ -12,9 +12,20 @@ return {
         scss = { "prettierd" },
         yml = { "prettierd" },
         yaml = { "prettierd" },
+        -- php = { "phpcbf" },
       },
-      -- This disables fallback to LSP for all files; you can also do this per-filetype
-      lsp_fallback = false,
+
+      -- Disable Conform's internal LSP formatter
+      -- formatters = {
+      --   -- phpcbf = {
+      --   --   command = "phpcbf",
+      --   --   args = {
+      --   --     "--standard=phpcs.xml.dist", -- Path to your PHPCS ruleset
+      --   --     "-",
+      --   --   },
+      --   --   stdin = true,
+      --   -- },
+      -- },
     },
   },
 }

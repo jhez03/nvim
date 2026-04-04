@@ -47,3 +47,15 @@ end, { desc = "Telescope File Browser" })
 
 -- indent keymap
 vim.api.nvim_set_keymap("n", "<leader>i", "gg=G``", { noremap = true, silent = true })
+
+vim.keymap.set("n", "<leader>dd", function()
+  local lines = {
+    "echo '<pre>';",
+    "print_r($data);",
+    "exit;",
+  }
+  vim.api.nvim_put(lines, "l", true, true)
+  -- Move cursor to ($data) and enter insert mode inside the parentheses
+  vim.cmd("normal! k0f($i")
+end, { desc = "Insert dd() debug block in PHP" })
+-- Inside ~/.config/nvim/lua/config/keymaps.lua

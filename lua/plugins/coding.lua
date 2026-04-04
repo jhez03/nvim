@@ -15,13 +15,14 @@ return {
     "zbirenbaum/copilot.lua",
     opts = {
       suggestion = {
+        enabled = true,
         auto_trigger = true,
         keymap = {
           accept = "<C-l>",
           accept_word = "<M-l>",
           accept_line = "<M-S-l>",
-          next = "<M-]>",
-          prev = "<M-[>",
+          next = "<C-n>",
+          prev = "<C-p>",
           dismiss = "<C-]>",
         },
       },

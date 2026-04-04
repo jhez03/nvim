@@ -7,6 +7,7 @@ return {
         javascript = { "eslint_d" },
         typescript = { "eslint_d" },
         yaml = { "yamllint" },
+        -- php = { "phpcs" },
       },
     },
   },

@@ -3,30 +3,55 @@ return {
     "neovim/nvim-lspconfig",
     opts = {
       servers = {
-        emmet_ls = {
-          capabilities = (function()
-            return vim.lsp.protocol.make_client_capabilities()
-          end)(),
-          filetypes = {
-            "html",
-            "php",
-            "js",
-          },
-          init_options = {
-            html = {
-              ["bem.enabled"] = true,
+        intelephense = {
+          filetypes = { "php" },
+          settings = {
+            intelephense = {
+              environment = {
+                phpVersion = "8.4",
+              },
+
+              files = {
+                maxSize = 5000000,
+              },
+
+              -- stubs = {
+              --   -- PHP core / extensions (keep what you had)
+              --   "Core",
+              --   "date",
+              --   "json",
+              --   "pcre",
+              --   "spl",
+              --   "standard",
+              --   "mbstring",
+              --   "openssl",
+              --   "curl",
+              --   "dom",
+              --   "fileinfo",
+              --   "filter",
+              --   "hash",
+              --   "iconv",
+              --   "libxml",
+              --   "pdo",
+              --   "phar",
+              --   "simplexml",
+              --   "xml",
+              --   "xmlreader",
+              --   "xmlwriter",
+              --   "zip",
+              --   "zlib",
+              --
+              --   -- WordPress (critical)
+              --   -- "wordpress",
+              --   -- "wordpress-globals",
+              --   -- "wordpress-stubs",
+              --   -- "woocommerce",
+              --   -- "acf-pro",
+              -- },
             },
           },
         },
       },
-      capabilities = (function()
-        local capabilities = vim.lsp.protocol.make_client_capabilities()
-        local cmp_ok, cmp_nvim_lsp = pcall(require, "cmp_nvim_lsp")
-        if cmp_ok then
-          capabilities = cmp_nvim_lsp.default_capabilities(capabilities)
-        end
-        return capabilities
-      end)(),
     },
   },
 }
